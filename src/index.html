@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moovie</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      background: linear-gradient(-45deg, #000000, #ff0008, #000000, #ff0008);
+      background-size: 400% 400%;
+      animation: gradienteAnimado 15s ease infinite;
+      color: white;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.5rem;
+      margin-bottom: 30px;
+    }
+
+    ul {
+      width: 100%;
+      max-width: 400px;
+    }
+
+    ul li {
+      list-style-type: none;
+      margin: 10px 0;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.3s;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+    }
+
+    ul li:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .icone-filme {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 4px;
+      margin-right: 10px;
+      border-radius: 10px;
+      
+    }
+
+    #info-filme {
+      margin-top: 25px;
+      text-align: center;
+      max-width: 400px;
+      padding: 10px;
+    }
+
+    #info-filme a {
+      color: #00ffcc;
+      text-decoration: underline;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 10px;
+      word-break: break-word;
+    }
+    footer {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .link {
+      color: #00e1ff;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    .link:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes gradienteAnimado {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.2rem;
+      }
+
+      ul li {
+        font-size: 0.95rem;
+        padding: 12px;
+      }
+
+      h2 {
+        font-size: 0.9rem;
+      }
+
+      .link {
+        font-size: 0.9rem;
+        
+      }
+    }
+
+    @media (min-width: 481px) and (max-width: 767px) {
+      h1 {
+        font-size: 1.8rem;
+        margin-bottom: 35px;
+      }
+
+      ul {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        max-width: 500px;
+      }
+
+      ul li {
+        font-size: 1.05rem;
+        padding: 18px;
+      }
+
+      #info-filme {
+        font-size: 1rem;
+        padding: 15px;
+      }
+
+      h2 {
+        font-size: 1.1rem;
+      }
+
+      .link {
+        font-size: 1.05rem;
+        
+      }
+    }
+
+    
+  </style>
+</head>
+<body>
+  <header class="cabecalho">
+    <h1>Bem-vindo(a)<br>Veja os filmes disponíveis:</h1>
+  </header>
+
+  <ul>
+    <li onclick="carregarinfo('superman')" role="button" tabindex="0">
+      <img src="https://i.postimg.cc/y8Zcdq5r/ses.jpg" alt="Superman" class="icone-filme">
+      Superman o filme
+    </li>
+    <li onclick="carregarinfo('minecraft')" role="button" tabindex="0">
+      <img src="https://i.postimg.cc/QdwKG6dP/mine.jpg" alt="Minecraft" class="icone-filme">
+      Minecraft: o filme
+    </li>
+    <li onclick="carregarinfo('Halloween')" role="button" tabindex="0">
+      <img src="https://i.postimg.cc/yxpYhdJr/halloween.jpg" alt="Halloween" class="icone-filme">
+      Halloween: toda franquia
+    </li>
+    <li onclick="carregarinfo('starwars')" role="button" tabindex="0">
+      <img src="https://i.postimg.cc/MZBSddCk/star-wars.jpg" alt="Star Wars" class="icone-filme">
+      Star Wars 1: Ameaça Fantasma
+    </li>
+    <li onclick="carregarinfo('fightclub')" role="button" tabindex="0">
+      <img src="https://i.postimg.cc/PrsfSgt9/fight-club.jpg" alt="Star Wars" class="icone-filme">
+      Clube da Luta
+    </li>
+  </ul>
+
+  <div id="info-filme" aria-live="polite"></div>
+
+  <footer class="rodape">
+    <h2>Precisa de ajuda? Entre em contato abaixo:</h2>
+    <a class="link" href="https://www.instagram.com/samuelprata_?igsh=cGVhazh3Z2tmMzZo" target="_blank">Instagram</a>
+  </footer>
+
+  <script>
+    let ultimoFilme = "";
+
+    async function carregarinfo(info) {
+      if (info === ultimoFilme) return;
+      ultimoFilme = info;
+
+      try {
+        document.getElementById("info-filme").innerHTML = "Carregando link do filme...";
+        await new Promise(resolve => setTimeout(resolve, 2000));
+
+        let mensagens = {
+          "superman": "https://drive.google.com/file/d/1MPe9EtgcIQTwFeaeYOXA-pcoFuLJ9Tp5/view?usp=sharing",
+          "minecraft": "https://www.mediafire.com/file/19q24w0qfhcho20/Um.Filme.Minecraft.2025.1080p.FULL.HD.WEB-DL.DUAL.5.1.mkv/file",
+          "Halloween": "https://drive.google.com/drive/folders/1-4l9fiIgCIR6piuVXUVXTDV-cAIuO6JG?usp=drive_link",
+          "starwars": "https://drive.google.com/file/d/1loRP8o2o3rPMPQ8Iii-ICyIaHhsgIrld/view?usp=drivesdk",
+          "fightclub": "https://drive.google.com/file/d/1trxEM8RdzJyHPr7EXSWLFaict_36fdfe/view"
+        };
+
+        let nomesFilmes = {
+          "superman": "Superman: O Filme",
+          "minecraft": "Minecraft: O Filme",
+          "Halloween": "Halloween: Toda a Franquia",
+          "starwars": "Star Wars 1: A Ameaça Fantasma",
+          "fightclub": "Clube da Luta"
+        };
+
+        if (mensagens[info]) {
+          document.getElementById("info-filme").innerHTML = `
+            <p>🔗 Clique aqui para assistir:</p>
+            <a href="${mensagens[info]}" target="_blank">${nomesFilmes[info]}</a>
+          `;
+        } else {
+          document.getElementById("info-filme").innerHTML = "Filme não encontrado!";
+        }
+      } catch (error) {
+        document.getElementById("info-filme").innerHTML = "Erro ao carregar o filme.";
+        console.error(error);
+      }
+    }
+
+    // Acessibilidade: permite ativar os <li> com tecla Enter
+    document.querySelectorAll('li[role="button"]').forEach(item => {
+      item.addEventListener('keypress', e => {
+        if (e.key === 'Enter') item.click();
+      });
+    });
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js")
+      .then(()=> console.log("service Worker registrado"))
+      .catch(err=> console.log("  Erro no SW:", err));
+    }
+  </script>
+</body>
+</html>
